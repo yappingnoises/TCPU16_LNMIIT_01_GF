@@ -9,7 +9,7 @@ You can also include images in this folder and reference them in the markdown. E
 
 ## How it works
 
-TCPU-16 is a single-cycle accumulator CPU with a 16-bit accumulator, 8-bit instructions, and an 8-word program memory. One instruction is fetched, decoded, executed, and committed at each rising clock edge. The program is loaded through input ports before execution begins.
+Tiny General-Purpose Tapeout Targetting Open Silicon (or TGTTOS) is a single-cycle accumulator CPU with a 16-bit accumulator, 8-bit instructions, and an 8-word program memory. One instruction is fetched, decoded, executed, and committed at each rising clock edge. The program is loaded through input ports before execution begins.
 
 ### Architecture
 
