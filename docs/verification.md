@@ -30,9 +30,7 @@ Install Icarus Verilog and the Python packages listed in
 
 ```sh
 cd test
-make clean
-make
-python -m cocotb_tools.check_results results.xml
+make -B
 ```
 
 For gate-level simulation, first harden the current RTL. The Tiny Tapeout flow
@@ -43,9 +41,7 @@ current source and run:
 ```sh
 cd test
 cp ../runs/wokwi/final/pnl/tt_um_yappingnoises_TCPU16.pnl.v gate_level_netlist.v
-make clean
-make GATES=yes
-python -m cocotb_tools.check_results results.xml
+make -B GATES=yes
 ```
 
 `PDK_ROOT` defaults to `~/ttsetup/pdk`; set `PDK_ROOT=/path/to/pdk` if the
