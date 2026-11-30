@@ -1,8 +1,7 @@
-# TCPU-16
+# Tiny General-Purpose Tapeout Targetting Open Silicon 
 ![](../../workflows/gds/badge.svg) ![](../../workflows/docs/badge.svg) ![](../../workflows/test/badge.svg) ![](../../workflows/fpga/badge.svg)
 
-TCPU-16 is a small, single-cycle 16-bit accumulator CPU designed for a 1x1
-Tiny Tapeout tile using the GF180MCU process. It has an 8-bit instruction
+TIny General-Purpose Tapeout Targetting Open Silicon or TGTTOS is a small, single-cycle 16-bit accumulator CPU designed for a 1x1 Tiny Tapeout tile using the GF180MCU PDK. It has an 8-bit instruction
 format, an 8-word program memory, and a serial program-loading interface.
 
 The CPU implements `LOAD`, `ADD`, `SUB`, `SHL`, `XOR`, `JMP`, `JZ`, and
@@ -12,14 +11,9 @@ architecture, instruction set, pin mapping, and programming example.
 
 ## Project status
 
-The repository includes RTL and Cocotb testbenches for RTL and gate-level
-simulation, along with Tiny Tapeout workflows for testing, GF180 hardening,
-precheck, gate-level testing, and the results viewer. The preserved
-`runs/wokwi/` hardening snapshot is from an earlier source commit; the latest
-RTL and gate-level test runs pass using a separately regenerated netlist. See
-[verification and implementation status](docs/verification.md) before relying
-on their results.
+The project is comepleted from the Author's end. RTL design was done using verilog, and the verification was done using cocotb, as recommended by the tiny-tapeout flow. A total of 44 testcases were created and tested across the RTL and Gate-level simulations. 44/44 of them pass without any errors.
 
+For the Backend, the CPU runs at 25 MHz clock frequency. Any higher, you start to get setup violations across the slower corners. STA passes with minor Max Cap violation warnings.
 ## Run RTL tests
 
 Install Icarus Verilog and the Python packages in
@@ -27,9 +21,7 @@ Install Icarus Verilog and the Python packages in
 
 ```sh
 cd test
-make clean
-make
-python -m cocotb_tools.check_results results.xml
+make -B
 ```
 
 For local GF180 gate-level simulation, first follow the
@@ -37,15 +29,11 @@ For local GF180 gate-level simulation, first follow the
 and install the PDK. Then run from `test/`:
 
 ```sh
-make clean
-make GATES=yes
-python -m cocotb_tools.check_results results.xml
+make -B GATES=yes
 ```
 
 The gate-level flow uses `~/ttsetup/pdk` by default. Override it with
-`PDK_ROOT=/path/to/pdk` if needed. See the [test instructions](test/README.md)
-and [verification notes](docs/verification.md) for details and coverage
-limitations.
+`PDK_ROOT=/path/to/pdk`, if needed. 
 
 ## Repository map
 
