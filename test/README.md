@@ -51,7 +51,7 @@ The Makefile defaults `PDK_ROOT` to `~/ttsetup/pdk`. Override it if the PDK
 is installed elsewhere:
 
 ```sh
-make GATES=yes PDK_ROOT=/path/to/pdk
+make GATES=yes PDK_ROOT=~/ttsetup/pdk
 ```
 
 Gate-level simulations use the same test module. Functional checks use the
