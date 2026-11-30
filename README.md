@@ -11,9 +11,10 @@ architecture, instruction set, pin mapping, and programming example.
 
 ## Project status
 
-The project is comepleted from the Author's end. RTL design was done using verilog, and the verification was done using cocotb, as recommended by the tiny-tapeout flow. A total of 44 testcases were created and tested across the RTL and Gate-level simulations. 44/44 of them pass without any errors.
+The project is completed from the Author's end. RTL design was done using verilog, and the verification was done using cocotb, as recommended by the tiny-tapeout flow. A total of 44 testcases were created and tested across the RTL and Gate-level simulations. 44/44 of them pass without any errors.
 
 For the Backend, the CPU runs at 25 MHz clock frequency. Any higher, you start to get setup violations across the slower corners. STA passes with minor Max Cap violation warnings.
+
 ## Run RTL tests
 
 Install Icarus Verilog and the Python packages in
