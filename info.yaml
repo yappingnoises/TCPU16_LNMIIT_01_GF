@@ -1,7 +1,7 @@
 # Tiny Tapeout project information
 project:
   title:        "Tiny General-Purpose Tapeout Targeting Open Silicon (TGTTOS)"      # Project title
-  author:       "Toshi"      # Your name
+  author:       "Toshi, Nehal Soni"   
   discord:      "yappingnoises"      # Your discord username, for communication and automatically assigning you a Tapeout role (optional)
   description:  "An 8-bit instruction, 16-bit accumulator CPU with serial program loading" # One line description
   language:     "Verilog" # other examples include SystemVerilog, Amaranth, VHDL, etc
