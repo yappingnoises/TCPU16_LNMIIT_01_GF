@@ -21,7 +21,7 @@ checks both output bytes; RTL also compares the architectural registers
 against the model. The suite contains 44 independently reported Cocotb tests;
 each verification case can now fail without hiding the outcome of unrelated
 cases. For CPU architecture, design decisions, and schematic spaces, see
-[TCPU-16 design documentation](design.md). To generate one waveform per
+[TGTTOS design documentation](design.md). To generate one waveform per
 testcase, follow the instructions in the
 [testbench guide](../test/README.md#per-test-waveforms).
 
@@ -54,14 +54,6 @@ and allow standard-cell delays to settle before sampling outputs. F44's
 pin-visible run/reset latency is checked in both modes; its load-address
 latency assertion is made when RTL hierarchy is available.
 
-In this workspace, `test/gate_level_netlist.v` was regenerated from checkout
-`a47cac1` using an isolated LibreLane run at
-`src/runs/current-source-cpu-tests/`. All 44 RTL tests and all 44 gate-level
-tests pass. The older hardening snapshot under
-`runs/wokwi/` is preserved and records source commit `34ee4c8`; its netlist
-predates the current PC/IR ownership change and must not be copied over the
-current test netlist.
-
 ## CI workflows
 
 - [`test.yaml`](../.github/workflows/test.yaml) runs the RTL test suite on
@@ -72,6 +64,3 @@ current test netlist.
   dispatch.
 - [`docs.yaml`](../.github/workflows/docs.yaml) builds the Tiny Tapeout
   documentation.
-
-
-
