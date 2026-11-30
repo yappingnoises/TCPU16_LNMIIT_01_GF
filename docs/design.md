@@ -1,6 +1,6 @@
-# TCPU-16 design
+# TGTTOS design
 
-TCPU-16 is an 8-bit-instruction, 16-bit accumulator CPU with an eight-word
+TGTTOS is an 8-bit-instruction, 16-bit accumulator CPU with an eight-word
 program memory. The RTL implementation is in [`src/`](../src/); the pin-level
 programming and result-reading instructions are in the
 [project datasheet](info.md).
@@ -86,15 +86,6 @@ The following are the diagrams
 ### Program memory
 ![alt text](image-5.png)
 
-
-### ALU and instruction decode
-
-> Add the generated ALU schematic here.
-
-### Program loader and synchronizers
-
-> Add the generated loader/synchronizer schematic here.
-
 ## Iteration notes
 
 - Each independently diagnosable verification-plan case has its own Cocotb
@@ -110,6 +101,4 @@ The following are the diagrams
 - Gate-level tests use top-level pins because internal hierarchy may not be
   available after synthesis. RTL additionally checks internal architectural
   state when it is present.
-- The reference-model test uses a fixed random seed so its generated programs
-  and control edges are reproducible.
 - Gate level simulation only includes the pins that are connected to top wrapper since internal hierarchy can be changed during synthesis. 
